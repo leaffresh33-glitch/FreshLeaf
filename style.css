@@ -1,0 +1,208 @@
+/* General */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f8f8f8;
+}
+
+header {
+  background: #4caf93;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 { margin: 0; }
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  display: inline;
+  margin: 0 15px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+.hero {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: url('https://via.placeholder.com/1200x400') no-repeat center/cover;
+  color: green;
+}
+
+.hero .btn {
+  background: #fff;
+  color: #4caf93;
+  padding: 10px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+main {
+  padding: 2rem;
+  text-align: center;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 1rem;
+}
+
+.product {
+  background: white;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.product img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+button {
+  background: #4caf93;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #3b8b72;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  width: 300px;
+}
+
+#close-cart {
+  float: right;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+#contact {
+  padding: 2rem;
+  text-align: center;
+  background: #fff;
+  margin-top: 2rem;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: #4caf93;
+  color: white;
+  margin-top: 2rem;
+}
+
+/* Wrap entire site */
+.site-container {
+  min-width: 1200px;        /* Keep desktop width */
+  overflow-x: auto;          /* Allow horizontal scroll on small screens */
+  scroll-behavior: smooth;
+}
+
+
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px; /* smaller gap to fit 5 items */
+  justify-content: flex-start;
+}
+
+.product {
+  flex: 0 0 calc(20% - 8px); /* 5 per row, adjust according to gap */
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  text-align: center;
+  box-sizing: border-box; /* include padding in width */
+}
+
+
+.product img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.product h3 {
+  font-size: 16px;
+  margin: 10px 0 5px;
+}
+
+.product p {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.product button {
+  padding: 8px 15px;
+  background: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.product button:hover {
+  background: #3b8b72;
+}
+
+/* Keep brands in a row without wrapping */
+.brands {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 30px;
+}
+
+/* Header nav */
+nav ul {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 20px;
+}
+
+/* Optional scrollbar for horizontal site scroll */
+.site-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.site-container::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
+
+.site-container::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.05);
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+      width: 300px;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #218838;
+    }
+    .whatsapp-btn {
+      display:inline-block;
+      background-color:#25D366;
+      color:white;
+      font-weight:bold;
+      padding:12px 25px;
+      font-size:16px;
+      border-radius:8px;
+      text-decoration:none;
+      box-shadow:0 4px 10px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+    .whatsapp-btn:hover {
+      background:#128C7E;
+    }
+  </style>
+</head>
+<body>
+  <form action="thankyou.html" method="GET">
+    <h1>Payment Details</h1>
+
+    <b>
+      <p>To Make The Payment Contact Us On Our WhatsApp.</p>
+    
+    </b>
+
+    <div style="text-align:center; margin:20px 0;">
+      <a href="#" id="whatsapp-btn" class="whatsapp-btn">Contact via WhatsApp</a>
+    </div>
+
+    <button type="Done">Done</button>
+  </form>
+
+  <script>
+    document.getElementById("whatsapp-btn").addEventListener("click", function(event) {
+      event.preventDefault();
+
+      // Get cart data from localStorage
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let total = localStorage.getItem("total") || 0;
+
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+
+      // Build WhatsApp message
+      let message = "Hello! I want to order:\n\n";
+      cart.forEach(item => {
+        message += "- " + item.product + " : Rs " + item.price + "\n";
+      });
+      message += "\nTotal = Rs " + total;
+
+      // WhatsApp number (no + sign)
+      let phoneNumber = "9779827641224";
+      let url = "https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(message);
+
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
+
+
